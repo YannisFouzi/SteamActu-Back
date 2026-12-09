@@ -5,7 +5,7 @@
  *
  * Exigences Play Store / RGPD :
  *   - Publicly accessible (pas d'auth)
- *   - HTTPS (Railway fournit le TLS)
+ *   - HTTPS (certificat Let's Encrypt via le reverse proxy Nginx Proxy Manager)
  *   - Non-PDF (HTML)
  *   - Non-geofenced (CORS open, pas de filtre IP)
  *   - Stable URL (ces 2 paths ne doivent jamais changer une fois soumis sur Play Console)
@@ -16,7 +16,7 @@
  *   2. Mettre a jour `frontend/src/i18n/locales/*.json > legal.documents.{privacy,terms}.updatedAt`
  *      ET les sections en JSON pour que l'app affiche la meme chose
  *   3. Bumper la date "Derniere mise a jour" en tete des deux endroits
- *   4. Deploy backend (Railway auto-deploy sur push main)
+ *   4. Deploy backend (le serveur redeploie automatiquement apres un push sur main)
  */
 
 const express = require('express');

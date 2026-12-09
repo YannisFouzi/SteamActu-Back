@@ -1,5 +1,5 @@
 /**
- * Healthcheck endpoint pour Railway / k8s / monitoring externe.
+ * Healthcheck endpoint pour Docker / monitoring externe.
  *
  * Verifie :
  *   - mongoose.connection.readyState === 1 (connecte)
@@ -10,7 +10,7 @@
  *   - 503 { status: 'degraded', checks: {...} } si une dependance critique KO
  *
  * Route publique : pas d'auth (sinon l'orchestrateur ne peut pas la lire).
- * Pas de rate-limit : Railway/k8s polle frequemment.
+ * Pas de rate-limit : le healthcheck Docker polle frequemment.
  */
 
 const express = require('express');

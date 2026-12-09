@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+coverage
+tests
+web
+scripts
+*.md
+.env*
+*.log
+firebase-service-account.json
+*-firebase-adminsdk-*.json

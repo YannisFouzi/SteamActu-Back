@@ -69,7 +69,7 @@ const {
 
 const app = express();
 
-// Trust proxy pour HTTPS derriere Railway/reverse proxy
+// Trust proxy pour HTTPS derriere le reverse proxy (Nginx Proxy Manager)
 app.set("trust proxy", 1);
 
 // Middleware globaux
@@ -95,7 +95,7 @@ app.get("/", (req, res) => {
   res.send(SUCCESS_MESSAGES.API_OPERATIONAL);
 });
 
-// Healthcheck (Railway/k8s) — pas de rate-limit, pas d'auth
+// Healthcheck (Docker / monitoring) — pas de rate-limit, pas d'auth
 app.use("/healthz", healthRoutes);
 
 // Pages legales publiques (Play Store / RGPD) — pas de rate-limit, pas d'auth
@@ -170,7 +170,7 @@ async function startServer() {
     // headersTimeout > requestTimeout sinon Node throw au boot.
     server.requestTimeout = 30_000; // 30s pour body complet
     server.headersTimeout = 35_000; // 35s pour headers (doit etre > requestTimeout)
-    server.keepAliveTimeout = 65_000; // > 60s default Railway/ALB pour eviter race
+    server.keepAliveTimeout = 65_000; // > 60s (timeout keep-alive du reverse proxy) pour eviter race
   } catch (error) {
     logger.fatal({ err: error }, "server_start_failed");
     process.exit(1);
