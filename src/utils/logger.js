@@ -4,7 +4,7 @@
  * Format :
  *   - En dev  (NODE_ENV !== 'production') : pretty-print coloré via pino-pretty
  *   - En prod : JSON brut (une ligne = un objet) → ingéré directement par
- *     Railway / Datadog sans parsing supplémentaire
+ *     docker logs / Datadog sans parsing supplémentaire
  *
  * Niveau par défaut : 'info' (surcharge possible via `LOG_LEVEL=debug` en env)
  *
@@ -128,7 +128,7 @@ function sanitizeForBreadcrumb(obj) {
 const baseOptions = {
   level: logLevel,
   base: {
-    // Évite d'inclure pid/hostname à chaque ligne (bruit inutile sur Railway)
+    // Évite d'inclure pid/hostname à chaque ligne (bruit inutile en production)
     pid: undefined,
     hostname: undefined,
   },

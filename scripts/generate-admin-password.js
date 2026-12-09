@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Genere le ADMIN_PASSWORD_HASH a coller dans .env / Railway Variables.
+ * Genere le ADMIN_PASSWORD_HASH a coller dans .env (et dans la config du serveur en prod).
  *
  * Usage:
  *   node scripts/generate-admin-password.js <motdepasse>
@@ -23,7 +23,7 @@ if (!password || password.length < 8) {
 const COST = 12;
 
 bcrypt.hash(password, COST).then((hash) => {
-  console.log('\nAjoutez cette ligne dans backend/.env (et dans Railway Variables en prod):\n');
+  console.log('\nAjoutez cette ligne dans backend/.env (et dans la config du serveur en prod):\n');
   console.log(`ADMIN_PASSWORD_HASH=${hash}`);
   console.log('\nGenerez aussi un ADMIN_SESSION_SECRET si pas deja defini :');
   console.log('  node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"\n');

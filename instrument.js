@@ -18,12 +18,12 @@ if (dsn) {
   Sentry.init({
     dsn,
     environment: process.env.NODE_ENV || 'development',
-    // Tag de release pour grouper les erreurs par déploiement. Railway injecte
-    // automatiquement RAILWAY_GIT_COMMIT_SHA → fallback direct, pas besoin de
-    // poser SENTRY_RELEASE à la main (et évite le piège `$VAR` non-expansée).
+    // Tag de release pour grouper les erreurs par déploiement. Le script de déploiement du
+    // serveur injecte GIT_COMMIT_SHA → fallback direct, pas besoin de poser
+    // SENTRY_RELEASE à la main.
     release:
       process.env.SENTRY_RELEASE ||
-      process.env.RAILWAY_GIT_COMMIT_SHA ||
+      process.env.GIT_COMMIT_SHA ||
       undefined,
     tracesSampleRate: Number(process.env.SENTRY_TRACES_SAMPLE_RATE || 0.1),
     // false : ne pas transmettre IP / headers / cookies des utilisateurs a Sentry.

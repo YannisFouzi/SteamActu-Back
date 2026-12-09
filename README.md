@@ -252,12 +252,15 @@ Eligibilite via `GameSubscription.nextNewsCheckAt <= now`.
 - **Sentry** — backend `@sentry/node`, init dans `instrument.js` charge
   AVANT tout autre require (auto-instrumentation OpenTelemetry).
   Desactive si `SENTRY_DSN` vide.
-- **Healthcheck** `/healthz` pour Railway/k8s : verifie Mongo + Agenda
+- **Healthcheck** `/healthz` (healthcheck Docker) : verifie Mongo + Agenda
 - **Pino** — logger structure (`utils/logger.js`)
 
 ## Deploiement
 
-Production cible : Railway. Variables critiques :
+Production : serveur auto-heberge (NAS TrueNAS), conteneur Docker construit
+avec le `Dockerfile` du repo, derriere Nginx Proxy Manager (HTTPS Let's Encrypt).
+URL publique : https://gamenews.duckdns.org. Redeploiement automatique apres
+chaque push sur `main`. Variables critiques :
 - `NODE_ENV=production`
 - `MONGODB_URI`, `STEAM_API_KEY`
 - `MOBILE_SESSION_SECRET` (explicite, ne pas s'appuyer sur le fallback)
@@ -265,9 +268,9 @@ Production cible : Railway. Variables critiques :
 - `FIREBASE_SERVICE_ACCOUNT_JSON` (string JSON) ou
   `FIREBASE_SERVICE_ACCOUNT_PATH` (fichier)
 - `ADMIN_TOKEN`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`
-- `SENTRY_DSN`, `SENTRY_RELEASE`
+- `SENTRY_DSN`, `SENTRY_RELEASE` (sinon `GIT_COMMIT_SHA`, pose par le deploiement)
 
-`trust proxy: 1` deja configure pour Railway/reverse proxy.
+`trust proxy: 1` deja configure pour le reverse proxy.
 
 ## Scripts utilitaires
 

@@ -26,7 +26,7 @@ function initializeFirebase() {
 
     let serviceAccount = null;
 
-    // MODE 1 : Charger depuis variable d'environnement (PRODUCTION - Railway)
+    // MODE 1 : Charger depuis variable d'environnement (PRODUCTION)
     if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
       logger.info({ source: 'env' }, 'firebase_credentials_loading');
       try {

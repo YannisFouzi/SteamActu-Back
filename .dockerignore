@@ -1,0 +1,8 @@
+node_modules
+coverage
+tests
+.git
+.github
+.env*
+web/node_modules
+*.log

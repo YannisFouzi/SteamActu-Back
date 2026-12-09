@@ -10,7 +10,7 @@ const logger = require('../../utils/logger');
 // Cap la concurrence des appels Steam par requête /api/news/feed :
 // - trop bas -> latence cumulée sur les gros followings
 // - trop haut -> pics de 429 côté Steam et explosion du rate-limit quotidien
-// 10 est un compromis validé sur les observations Railway (p95 16 s séquentiel
+// 10 est un compromis validé sur les observations en production (p95 16 s séquentiel
 // -> ~max(timeout) en parallèle).
 const STEAM_NEWS_CONCURRENCY = 10;
 
