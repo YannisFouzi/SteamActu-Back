@@ -1,8 +1,12 @@
+.git
+.github
 node_modules
 coverage
 tests
-.git
-.github
+web
+scripts
+*.md
 .env*
-web/node_modules
 *.log
+firebase-service-account.json
+*-firebase-adminsdk-*.json
